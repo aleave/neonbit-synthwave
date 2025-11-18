@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeonBit Synthwave</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+      /* Synthwave Grid Animation */
+      @keyframes moveGrid {
+        0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+        100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+      }
+      
+      .retro-grid-container {
+        position: fixed;
+        bottom: -15vh;
+        left: -50%;
+        width: 200%;
+        height: 60vh;
+        overflow: hidden;
+        z-index: -1;
+        perspective: 500px;
+      }
+
+      .retro-grid {
+        width: 100%;
+        height: 200%;
+        background-image: 
+          linear-gradient(rgba(255, 0, 255, 0.4) 2px, transparent 2px),
+          linear-gradient(90deg, rgba(255, 0, 255, 0.4) 2px, transparent 2px);
+        background-size: 50px 50px;
+        transform-origin: top;
+        animation: moveGrid 3s linear infinite;
+        box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+      }
+
+      /* CRT Scanline Effect */
+      .scanlines {
+        background: linear-gradient(
+          to bottom,
+          rgba(255,255,255,0),
+          rgba(255,255,255,0) 50%,
+          rgba(0,0,0,0.2) 50%,
+          rgba(0,0,0,0.2)
+        );
+        background-size: 100% 4px;
+        position: fixed;
+        pointer-events: none;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 50;
+      }
+
+      body {
+        background-color: #0f0518; /* Deep purple/black */
+        font-family: 'Rajdhani', sans-serif;
+        color: #e0e0e0;
+      }
+      
+      h1, h2, h3 {
+        font-family: 'Orbitron', sans-serif;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
